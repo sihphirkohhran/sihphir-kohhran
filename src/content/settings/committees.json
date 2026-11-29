@@ -35,13 +35,13 @@
       "id": "kristian-chhungkaw",
       "name": "Kristian Chhungkaw Committee",
       "display_order": 6,
-      "fellowship_slug": "ktp"
+      "fellowship_slug": ""
     },
     {
       "id": "sunday-school",
       "name": "Sunday School Committee",
       "display_order": 7,
-      "fellowship_slug": "ktp"
+      "fellowship_slug": ""
     },
     {
       "id": "social-front",
