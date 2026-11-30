@@ -142,3 +142,16 @@ test('homepage boundaries apply only between visible major sections',()=>{
   assert.match(home,/notice-programme-heading">\{day.day\}/);
   assert.match(home,/notice-programme-period">\{monthTitle\(record.period\)\}/);
 });
+
+test('weekly editorial bulletin overrides only the weekly panel',()=>{
+  const css=home.split('/* Weekly editorial bulletin:')[1].split('</style>')[0];
+  for(const selector of css.matchAll(/(#notice-board[^{}]+)\{/g)) assert.ok(selector[1].includes('#notice-weekly'));
+  assert.match(css,/notice-period-controls\{background:var\(--cream\)/);
+  assert.match(css,/notice-period-controls select\{height:34px/);
+  assert.match(css,/notice-programme-heading\{background:var\(--navy\);color:white/);
+  assert.match(css,/notice-programme-row\{grid-template-columns:minmax\(0,39fr\) minmax\(0,61fr\);gap:10px;padding:7px 0;font-family:Poppins,sans-serif/);
+  assert.match(css,/@media\(max-width:600px\)[\s\S]*label:last-child\{grid-column:1\/-1\}/);
+  assert.match(css,/@media\(max-width:340px\)\{\s*#notice-board #notice-weekly .notice-programme-row\{grid-template-columns:minmax\(0,1fr\)/);
+  assert.doesNotMatch(css,/@media\(max-width:390px\)/);
+  assert.match(home,/notice-period-controls select:focus-visible\{outline:2px solid/);
+});
