@@ -126,10 +126,10 @@ test('premium cards preserve optional descriptions, external links and compact r
  assert.equal((page.match(/document\.description && <span class="document-row-description">/g)||[]).length,2);
  assert.equal((page.match(/document\.files\[0\]\?\.type === 'external'/g)||[]).length,2);
  assert.match(page,/\.document-list\{display:flex;flex-direction:column;gap:10px\}/);
- assert.match(page,/\.document-row\{[^}]*border-radius:10px/);
+ assert.match(page,/\.document-row\{[^}]*border-radius:8px/);
  assert.match(page,/\.document-row-title\{[^}]*overflow-wrap:anywhere/);
  assert.match(page,/\.document-row-description\{[^}]*-webkit-line-clamp:2/);
- assert.match(page,/\.document-filter-row select\{[^}]*min-height:44px/);
+ assert.match(page,/\.document-filter-row select\{[^}]*min-height:36px/);
  assert.match(page,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.match(page,/id="document-count" class="document-count" role="status" aria-live="polite"/);
  assert.match(page,/@media\(prefers-reduced-motion:reduce\)/);
@@ -146,4 +146,16 @@ test('actual archive filtering and sorting work with hundreds of records',()=>{
  search.value='rawngbawltute';year.value='2026';category.value='Rawngbawltute';sort.value='oldest';apply();assert.equal(count.textContent,'150 documents');assert.equal(rows[0].dataset.date,'000');
  search.value='2025';category.value='all';year.value='all';sort.value='title';apply();assert.equal(count.textContent,'150 documents');assert.equal(rows[0].dataset.searchTitle,'record 000');
  search.value='no match';apply();assert.equal(count.textContent,'0 documents');assert.equal(empty.hidden,false);
+});
+
+test('compact cream toolbar remains visually subordinate to white archive cards',()=>{
+ assert.match(page,/\.document-toolbar\{[^}]*gap:6px 12px;padding:8px 10px;[^}]*background:var\(--cream\)/);
+ assert.match(page,/\.document-search input\{[^}]*min-width:0;[^}]*min-height:36px/);
+ assert.match(page,/\.document-search\{grid-column:1\/-1/);
+ assert.match(page,/\.document-search:focus-within/);
+ assert.match(page,/\.document-filter-row select:focus-visible/);
+ assert.match(page,/\.document-filter-row\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+ assert.match(page,/@media\(max-width:560px\)[^\n]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)[^\n]*label:last-child\{grid-column:1\/-1\}/);
+ assert.match(page,/\.document-row\{[^}]*border-radius:8px;[^}]*background:white/);
+ assert.match(page,/\.document-section\{margin-top:20px\}/);
 });
