@@ -160,9 +160,12 @@ const iconLabel = (ext: string) => ({ pdf: 'PDF', docx: 'DOCX', xlsx: 'XLSX', pp
         <label><span>Year</span><select id="document-year"><option value="all">All years</option>{years.map((year) => <option value={year}>{year}</option>)}{hasUnspecifiedYear && <option value="unspecified">Year Unspecified</option>}</select></label>
         <label><span>Sort</span><select id="document-sort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title A–Z</option></select></label>
       </div>
-      <p id="document-count" class="document-count" role="status" aria-live="polite">{documents.length} {documents.length === 1 ? 'document' : 'documents'}</p>
     </section>
 
+    <section class="editorial-archive" aria-labelledby="archive-heading">
+      <header class="archive-panel-header"><h2 id="archive-heading">Documents</h2>
+      <p id="document-count" class="document-count" role="status" aria-live="polite">{documents.length} {documents.length === 1 ? 'document' : 'documents'}</p>
+      </header>
     {featuredDocuments.length > 0 && (
       <section class="document-section" id="featured-documents">
         <div class="document-section-heading reveal">
@@ -198,6 +201,7 @@ const iconLabel = (ext: string) => ({ pdf: 'PDF', docx: 'DOCX', xlsx: 'XLSX', pp
       <h2>{ui.empty_message}</h2>
       <p>Try a different search term or clear one of the filters.</p>
       <button type="button" id="document-clear">Clear filters</button>
+    </section>
     </section>
     <dialog class="document-dialog" id="document-dialog" aria-labelledby="document-dialog-title">
       <div class="document-dialog-header"><div class="document-dialog-heading"><span class="document-dialog-eyebrow">DOCUMENT ARCHIVE</span><h2 id="document-dialog-title"></h2><p class="document-dialog-subtitle" id="document-dialog-subtitle">Attached files</p></div><button type="button" class="document-dialog-close" id="document-dialog-close" aria-label="Close file selection">×</button></div>
@@ -413,26 +417,33 @@ const iconLabel = (ext: string) => ({ pdf: 'PDF', docx: 'DOCX', xlsx: 'XLSX', pp
   .publication-subtitle{font-family:Poppins,sans-serif;font-size:.76rem}
   .publication-card:hover{border-color:var(--gold);background:white}
   .publication-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .document-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding:12px;border:1px solid rgba(18,35,59,.12);border-radius:10px;background:var(--ivory);font-family:Poppins,sans-serif}
+  .document-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 12px;padding:8px 10px;border:1px solid rgba(18,35,59,.08);border-radius:6px;background:var(--cream);font-family:Poppins,sans-serif}
   .document-search,.document-filter-row,.document-filter-row label{min-width:0}
   .document-filter-row select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .document-search{grid-column:1/-1;display:flex;align-items:center;gap:10px;border:1px solid rgba(18,35,59,.16);border-radius:5px;padding:0 12px;background:#fff}
   .document-search:focus-within{border-color:#b8953f;box-shadow:0 0 0 2px rgba(184,149,63,.1)}
   .document-search svg{width:17px;height:17px;fill:none;stroke:#9a772b;stroke-width:1.7}
-  .document-search input{width:100%;min-width:0;min-height:44px;border:0;outline:0;padding:10px 0;background:transparent;color:#182941;font-family:Poppins,sans-serif;font-size:.86rem}
-  .document-filter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-  .document-filter-row label{display:grid;gap:4px}
-  .document-filter-row label>span{font-size:.68rem;font-weight:600;letter-spacing:.04em;color:var(--navy)}
-  .document-filter-row select{width:100%;min-width:0;min-height:44px;border:1px solid rgba(18,35,59,.15);border-radius:6px;padding:7px 24px 7px 9px;background:white;color:var(--navy);font-size:.78rem}
-  .document-count{align-self:end;margin:0 1px 8px;color:var(--navy);font-size:.75rem}
-  .document-section{margin-top:27px}
+  .document-search input{width:100%;min-width:0;box-sizing:border-box;min-height:36px;border:0;outline:0;padding:5px 0;background:transparent;color:#182941;font-family:Poppins,sans-serif;font-size:.86rem}
+  .document-filter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .document-filter-row label{display:grid;gap:3px}
+  .document-filter-row label>span{font-size:.68rem;font-weight:500;letter-spacing:.02em;color:var(--navy)}
+  .document-filter-row select{width:100%;min-width:0;box-sizing:border-box;min-height:36px;border:1px solid rgba(18,35,59,.15);border-radius:6px;padding:4px 7px;background:white;color:var(--navy);font-size:.78rem}
+  .editorial-archive{margin-top:20px;border:1px solid rgba(18,35,59,.13);border-radius:8px;overflow:hidden;background:white;min-width:0}
+  .archive-panel-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--navy);border-left:2px solid var(--gold);padding:9px 12px;color:white}
+  .archive-panel-header h2{margin:0;font:600 1.25rem/1.25 "EB Garamond",serif;color:white}
+  .document-count{margin:0;color:#e5d7ad;font:400 .72rem/1.4 Poppins,sans-serif}
+  .editorial-archive .document-section{margin:0}
+  .editorial-archive .document-section-heading{padding:9px 12px;margin:0;background:var(--cream);border-bottom:1px solid rgba(18,35,59,.1)}
+  .editorial-archive #featured-documents:not([hidden]) + .archive-section:not([hidden]){border-top:1px solid rgba(18,35,59,.13)}
+  .document-section{margin-top:20px}
   .document-section-heading{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:10px}
   .document-section-heading span{color:#9c7628;font-size:.55rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
   .document-section-heading h2{margin:3px 0 0;font-family:var(--font-display,serif);font-size:1.35rem;color:#162840}
   .document-section-heading p{max-width:320px;margin:0;color:#7a818d;font-size:.72rem;text-align:right}
-  .document-list{display:flex;flex-direction:column;gap:10px}
-  .document-row{display:flex;width:100%;min-width:0;align-items:center;gap:13px;border:1px solid rgba(18,35,59,.13);border-radius:10px;padding:12px 14px;background:white;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease}
-  .document-row:hover{background:#fffdf8;border-color:var(--gold)}
+  .document-list{display:flex;flex-direction:column;gap:0}
+  .document-row{display:flex;width:100%;min-width:0;align-items:center;gap:13px;border:0;border-radius:0;padding:10px 12px;background:white;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+  .document-row:not([hidden]) ~ .document-row:not([hidden]){border-top:1px solid rgba(18,35,59,.1)}
+  .document-row:hover{background:#fffdf8}
   .document-row:focus-visible{position:relative;z-index:1;outline:2px solid #b8953f;outline-offset:-2px;background:#fffdf7}
   .document-row[hidden],.document-section[hidden],.document-empty[hidden]{display:none}
   .file-icon{display:grid;flex:none;place-items:center;width:31px;height:35px;border:1px solid rgba(164,78,78,.2);border-radius:3px;background:#fff7f5;color:#a44e4e}
@@ -481,7 +492,7 @@ const iconLabel = (ext: string) => ({ pdf: 'PDF', docx: 'DOCX', xlsx: 'XLSX', pp
   .document-dialog :global(.document-file-arrow){display:grid;flex:none;place-items:center;width:25px;height:25px;color:#9a8458;opacity:.75;transition:transform .15s ease,opacity .15s ease}
   .document-dialog :global(.document-file-arrow svg){width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .document-dialog :global(.document-file-link:hover .document-file-arrow){transform:translate(2px,-2px);opacity:1}
-  .document-empty{display:grid;justify-items:center;padding:60px 20px;text-align:center}
+  .document-empty{display:grid;justify-items:center;padding:28px 12px;text-align:center}
   .empty-illustration{position:relative;width:92px;height:78px}
   .empty-illustration span{position:absolute;inset:9px 20px 0;border:1px solid rgba(184,149,63,.35);border-radius:6px;background:#fffaf0;transform:rotate(-5deg)}
   .empty-illustration span:after{content:'';position:absolute;left:14px;right:14px;top:20px;height:18px;border-top:2px solid rgba(184,149,63,.25);border-bottom:2px solid rgba(184,149,63,.25)}
@@ -489,7 +500,7 @@ const iconLabel = (ext: string) => ({ pdf: 'PDF', docx: 'DOCX', xlsx: 'XLSX', pp
   .document-empty h2{margin:15px 0 5px;font-family:var(--font-display,serif);color:#172941}
   .document-empty p{margin:0;color:#7b828d;font-size:.76rem}
   .document-empty button{margin-top:15px;border:1px solid rgba(18,35,59,.18);border-radius:5px;padding:8px 12px;background:white;color:#253851;font-size:.68rem;font-weight:700}
-  @media(max-width:760px){.document-toolbar{grid-template-columns:1fr}.document-count{margin:0}.document-filter-row label{flex:1}.document-filter-row select{width:100%;min-width:0}}
-  @media(max-width:560px){.document-toolbar{gap:10px;padding-top:10px}.document-filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.document-filter-row label:last-child{grid-column:1/-1}.document-section{margin-top:23px}.document-section-heading{display:block}.document-section-heading p{margin-top:5px;text-align:left}.document-row{gap:10px;padding:11px 10px}.document-row-title{font-size:1.12rem}.document-row-meta{gap:3px 7px;font-size:.7rem}.document-row-meta>span+span:before{margin-right:7px}.document-dialog{width:calc(100vw - 20px);max-height:78vh}.document-dialog-header{gap:10px;padding:14px}.document-dialog-header h2{font-size:1.05rem}.document-file-list{padding:0 10px}.document-dialog :global(.document-file-link){min-height:62px;gap:10px;padding:10px 4px}.document-dialog :global(.document-file-name){font-size:.78rem}}
+  @media(max-width:760px){.document-toolbar{grid-template-columns:minmax(0,1fr)}.document-count{margin:0}.document-filter-row label{flex:1}.document-filter-row select{width:100%;min-width:0}}
+  @media(max-width:560px){.document-toolbar{gap:6px;padding:8px}.document-filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.document-filter-row label:last-child{grid-column:1/-1}.document-section{margin-top:18px}.editorial-archive{margin-top:18px}.document-section-heading{display:block}.document-section-heading p{margin-top:5px;text-align:left}.document-row{gap:9px;padding:10px}.document-row-title{font-size:1.12rem}.document-row-meta{gap:3px 7px;font-size:.7rem}.document-row-meta>span+span:before{margin-right:7px}.document-dialog{width:calc(100vw - 20px);max-height:78vh}.document-dialog-header{gap:10px;padding:14px}.document-dialog-header h2{font-size:1.05rem}.document-file-list{padding:0 10px}.document-dialog :global(.document-file-link){min-height:62px;gap:10px;padding:10px 4px}.document-dialog :global(.document-file-name){font-size:.78rem}}
   @media(prefers-reduced-motion:reduce){.publication-card,.document-row,.document-row-arrow{transition:none}.document-row:hover .document-row-arrow{transform:none}}
 </style>
