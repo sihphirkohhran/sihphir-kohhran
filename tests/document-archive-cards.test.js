@@ -125,8 +125,8 @@ test('featured publication card retains archive route and exact Mizo subtitle',(
 test('premium cards preserve optional descriptions, external links and compact responsive layout',()=>{
  assert.equal((page.match(/document\.description && <span class="document-row-description">/g)||[]).length,2);
  assert.equal((page.match(/document\.files\[0\]\?\.type === 'external'/g)||[]).length,2);
- assert.match(page,/\.document-list\{display:flex;flex-direction:column;gap:10px\}/);
- assert.match(page,/\.document-row\{[^}]*border-radius:8px/);
+ assert.match(page,/\.document-list\{display:flex;flex-direction:column;gap:0\}/);
+ assert.match(page,/\.document-row\{[^}]*border-radius:0/);
  assert.match(page,/\.document-row-title\{[^}]*overflow-wrap:anywhere/);
  assert.match(page,/\.document-row-description\{[^}]*-webkit-line-clamp:2/);
  assert.match(page,/\.document-filter-row select\{[^}]*min-height:36px/);
@@ -156,6 +156,19 @@ test('compact cream toolbar remains visually subordinate to white archive cards'
  assert.match(page,/\.document-filter-row select:focus-visible/);
  assert.match(page,/\.document-filter-row\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
  assert.match(page,/@media\(max-width:560px\)[^\n]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)[^\n]*label:last-child\{grid-column:1\/-1\}/);
- assert.match(page,/\.document-row\{[^}]*border-radius:8px;[^}]*background:white/);
+ assert.match(page,/\.document-row\{[^}]*border-radius:0;[^}]*background:white/);
  assert.match(page,/\.document-section\{margin-top:20px\}/);
+});
+
+test('editorial archive contains the live count, featured group, regular rows and empty state',()=>{
+ const panel=page.slice(page.indexOf('<section class="editorial-archive"'),page.indexOf('<dialog class="document-dialog"'));
+ assert.match(panel,/<header class="archive-panel-header"><h2 id="archive-heading">Documents<\/h2>/);
+ assert.match(panel,/id="document-count"[^>]*aria-live="polite"/);
+ for(const id of ['featured-grid','document-grid','document-empty']) assert.ok(panel.includes('id="'+id+'"'));
+ assert.equal((page.match(/id="document-count"/g)||[]).length,1);
+ assert.match(page,/\.editorial-archive\{[^}]*border-radius:8px[^}]*background:white/);
+ assert.match(page,/\.archive-panel-header\{[^}]*background:var\(--navy\);border-left:2px solid var\(--gold\)/);
+ assert.match(page,/\.document-row:not\(\[hidden\]\) ~ \.document-row:not\(\[hidden\]\)\{border-top:/);
+ assert.match(page,/\.document-row\[hidden\],\.document-section\[hidden\],\.document-empty\[hidden\]\{display:none\}/);
+ assert.match(page,/if \(empty\) empty.hidden = visible > 0/);
 });
