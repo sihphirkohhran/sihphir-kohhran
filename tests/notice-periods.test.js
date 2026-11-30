@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { isoDate, indianDate, monthKey, monthTitle } from '../src/lib/notice-periods.js';
 
+import { selectMonthly, kolkataToday } from '../src/lib/schedule-publication.js';
+
 const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
 
 test('weekly ISO and legacy dates populate year/month/week keys and preserve statuses', () => {
@@ -53,4 +55,36 @@ test('homepage uses executable parsers and client formatter matches ISO dates', 
   assert.ok(line);
   assert.ok(line.includes('/^\\d{4}-\\d{2}-\\d{2}$/'.replaceAll('\\\\', '\\')), 'client ISO formatter must match date digits');
   assert.ok(!line.includes('\\\\d'), 'client ISO formatter must not match literal backslashes');
+});
+
+test('monthly editorial styling is isolated and retains two filter columns',()=>{
+ const css=home.split('/* Monthly editorial bulletin:')[1].split('/* Weekly editorial bulletin:')[0];
+ for(const selector of css.matchAll(/(#notice-board[^{}]+)\{/g)) assert.ok(selector[1].includes('#notice-monthly'));
+ assert.match(css,/notice-period-controls\{background:var\(--cream\)/);
+ assert.match(css,/notice-period-controls select\{height:34px/);
+ assert.match(css,/notice-programme-heading\{background:var\(--navy\);color:white/);
+ assert.match(css,/notice-programme-row\{grid-template-columns:minmax\(0,39fr\) minmax\(0,61fr\);gap:10px;padding:7px 0;font-family:Poppins,sans-serif/);
+ assert.match(css,/@media\(max-width:600px\)[\s\S]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+ assert.doesNotMatch(css,/label:last-child/);
+ assert.match(css,/@media\(max-width:340px\)\{\s*#notice-board #notice-monthly .notice-programme-row\{grid-template-columns:minmax\(0,1fr\)/);
+ const panel=home.slice(home.indexOf('id="notice-monthly"'),home.indexOf('id="notice-notices"'));
+ assert.match(panel,/\(record.sections\?\?\[\]\).map/);
+ assert.match(panel,/\{section.title\}/);
+ assert.match(panel,/\(section.duties\?\?\[\]\).map/);
+ assert.match(panel,/\{duty.role\}/);
+ assert.match(panel,/\{duty.name\}/);
+});
+test('monthly selection rolls over at Kolkata midnight and respects publication and fallback',()=>{
+ const records=[{id:'nov',month:'2026-11'},{id:'dec',month:'December 2026',published:true},{id:'draft',month:'2026-12',status:'draft'},{id:'hidden',month:'2026-12',published:false},{id:'old',month:'2025-11',status:'archived'}];
+ const before=kolkataToday(new Date('2026-11-30T18:29:59Z'));
+ const after=kolkataToday(new Date('2026-11-30T18:30:00Z'));
+ assert.equal(before,'2026-11-30');
+ assert.equal(after,'2026-12-01');
+ assert.equal(selectMonthly(records,before).id,'nov');
+ assert.equal(selectMonthly(records,after).id,'dec');
+ assert.equal(selectMonthly(records.filter(r=>r.id!=='dec'),after).id,'nov');
+ assert.equal(selectMonthly(records,'2026-10-01').id,'nov');
+ assert.equal(selectMonthly(records,'2025-11-01').id,'old');
+ assert.equal(selectMonthly(records.filter(r=>r.id==='draft'||r.id==='hidden'),after),null);
+ assert.match(home,/selectMonthly\(records\.map/);
 });
