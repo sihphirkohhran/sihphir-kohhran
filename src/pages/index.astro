@@ -598,6 +598,22 @@ const highlightItems = normalizeHighlights(
   @media(max-width:600px){#notice-board .notice-period-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#notice-board .notice-period-controls label:last-child:nth-child(3){grid-column:1/-1}#notice-board .notice-period-record{min-width:0}}
   @media(max-width:480px){#notice-board .notice-period-controls select[data-period="record"]{font-size:12px;padding-inline:8px}#notice-board .notice-programme-period{overflow-wrap:anywhere}}
 
+  /* Monthly editorial bulletin: isolated from weekly and announcements. */
+  #notice-board #notice-monthly .notice-period-controls{background:var(--cream);border-radius:6px;padding:8px 10px;gap:6px 8px;margin-bottom:14px}
+  #notice-board #notice-monthly .notice-period-controls label{font-size:11px;font-weight:500;gap:3px}
+  #notice-board #notice-monthly .notice-period-controls select{height:34px;padding:4px 7px;font-size:12px;border-color:rgba(23,41,65,.14)}
+  #notice-board #notice-monthly .notice-programme-heading{background:var(--navy);color:white;padding:7px 12px;border-left:2px solid var(--gold)}
+  #notice-board #notice-monthly .notice-programme-duties{padding:2px 12px}
+  #notice-board #notice-monthly .notice-programme-row{grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:10px;padding:7px 0;font-family:Poppins,sans-serif}
+  @media(max-width:600px){
+    #notice-board #notice-monthly .notice-period-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #notice-board #notice-monthly .notice-programme-row{gap:8px}
+  }
+  @media(max-width:340px){
+    #notice-board #notice-monthly .notice-programme-row{grid-template-columns:minmax(0,1fr);gap:2px}
+    #notice-board #notice-monthly .notice-programme-duties{padding:2px 10px}
+  }
+
   /* Weekly editorial bulletin: keep monthly and announcement styles unchanged. */
   #notice-board #notice-weekly .notice-period-controls{background:var(--cream);border-radius:6px;padding:8px 10px;gap:6px 8px;margin-bottom:14px}
   #notice-board #notice-weekly .notice-period-controls label{font-size:11px;font-weight:500;gap:3px}
